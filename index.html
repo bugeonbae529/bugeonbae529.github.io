@@ -3,614 +3,497 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>구텐베르크 열람실</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <title>경남과학고 온라인 도서관</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    /* ── CSS VARS ────────────────────────────────────────────────── */
     :root {
-      --bg:      #0c0a07;
-      --bg-c:    #131009;
-      --bg-h:    #1c1810;
-      --text:    #ece0c8;
-      --muted:   #7a6a50;
-      --gold:    #c8922a;
-      --glow:    rgba(200,146,42,0.12);
-      --border:  rgba(200,146,42,0.18);
-      --lit:     #c2784a;
-      --nf:      #8968a8;
-      --math:    #4a7fc0;
-      --phys:    #4a9e9e;
-      --chem:    #b05050;
-      --bio:     #4e9e50;
-      --earth:   #907840;
+      --bg:      #f5f6f8;
+      --bg-c:    #ffffff;
+      --text:    #1c1e24;
+      --muted:   #8a909e;
+      --accent:  #1d4ed8;
+      --accent-l:#eff4ff;
+      --border:  #e2e5eb;
+      --shadow:  0 2px 12px rgba(0,0,0,0.07);
+      --shadow-h:0 8px 32px rgba(0,0,0,0.13);
+      --lit:     #c2603a;
+      --nf:      #7c52b0;
+      --math:    #2563eb;
+      --phys:    #0891b2;
+      --chem:    #dc2626;
+      --bio:     #16a34a;
+      --earth:   #b45309;
     }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'EB Garamond', serif;
-      font-size: 17px;
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
+      background:var(--bg); color:var(--text);
+      font-family:'Noto Sans KR',sans-serif; font-size:14px;
+      line-height:1.75; min-height:100vh; overflow-x:hidden;
     }
 
-    /* ── HEADER ─────────────────────────────────────────────────── */
+    /* HEADER */
     header {
-      position: relative;
-      padding: 4rem 2rem 3rem;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
+      background:#fff; border-bottom:1px solid var(--border);
+      padding:2.8rem 2rem 2.2rem; text-align:center;
     }
-    header::before {
-      content:''; position:absolute; inset:0;
-      background: radial-gradient(ellipse 80% 60% at 50% -10%,
-        rgba(200,146,42,.10) 0%, transparent 70%);
-      pointer-events:none;
+    .school-badge {
+      display:inline-flex; align-items:center; gap:.5rem;
+      font-size:.72rem; font-weight:500; color:var(--accent);
+      background:var(--accent-l); border:1px solid rgba(29,78,216,.18);
+      border-radius:20px; padding:.22rem .9rem;
+      letter-spacing:.06em; margin-bottom:1rem;
     }
-    .lib-wordmark {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem,6vw,3.8rem);
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: .04em;
+    .lib-title {
+      font-family:'Noto Serif KR',serif;
+      font-size:clamp(1.6rem,4vw,2.6rem); font-weight:700;
+      color:var(--text); letter-spacing:-.02em; line-height:1.2;
     }
-    .lib-sub {
-      margin-top: .5rem;
-      font-size: .78rem;
-      color: var(--muted);
-      letter-spacing: .18em;
-      text-transform: uppercase;
+    .lib-title span { color:var(--accent); }
+    .lib-sub { margin-top:.5rem; font-size:.78rem; color:var(--muted); }
+    .search-wrap { margin-top:1.6rem; display:flex; justify-content:center; }
+    .search-box { position:relative; width:min(440px,92%); }
+    .search-icon {
+      position:absolute; left:1rem; top:50%; transform:translateY(-50%);
+      color:var(--muted); pointer-events:none; font-size:.9rem;
     }
-    .ornament {
-      display:flex; align-items:center; justify-content:center;
-      gap:1rem; margin:1.2rem auto; color:var(--gold); opacity:.5;
-    }
-    .ornament::before, .ornament::after {
-      content:''; width:60px; height:1px; background:var(--gold);
-    }
-    .search-wrap { margin-top:1.5rem; display:flex; justify-content:center; }
     .search-input {
-      width: min(440px,90%);
-      padding: .65rem 1.3rem;
-      background: rgba(255,255,255,.03);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      color: var(--text);
-      font-family: 'EB Garamond',serif;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color .25s, box-shadow .25s;
+      width:100%; padding:.65rem 1rem .65rem 2.6rem;
+      background:var(--bg); border:1.5px solid var(--border);
+      border-radius:8px; color:var(--text);
+      font-family:'Noto Sans KR',sans-serif; font-size:.9rem;
+      outline:none; transition:border-color .2s, box-shadow .2s;
     }
     .search-input::placeholder { color:var(--muted); }
-    .search-input:focus { border-color:var(--gold); box-shadow:0 0 0 3px var(--glow); }
+    .search-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(29,78,216,.1); }
 
-    /* ── FILTER BAR ──────────────────────────────────────────────── */
+    /* FILTER BAR */
     .filter-bar {
       position:sticky; top:0; z-index:20;
-      background: rgba(12,10,7,.95);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background:rgba(255,255,255,.95); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
       display:flex; flex-wrap:wrap; justify-content:center;
-      gap:.4rem; padding:.8rem 1.5rem;
+      gap:.4rem; padding:.75rem 1.5rem;
     }
     .f-btn {
-      padding:.35rem 1.1rem; border:1px solid transparent; border-radius:2px;
-      background:transparent; color:var(--muted);
-      font-family:'EB Garamond',serif; font-size:.95rem; letter-spacing:.06em;
-      cursor:pointer; transition:all .2s;
+      padding:.3rem 1rem; border:1.5px solid var(--border);
+      border-radius:20px; background:#fff; color:var(--muted);
+      font-family:'Noto Sans KR',sans-serif; font-size:.78rem;
+      font-weight:500; cursor:pointer; transition:all .18s;
     }
-    .f-btn:hover { color:var(--text); border-color:var(--border); }
-    .f-btn.active { color:#0c0a07; font-weight:600; }
-    .f-btn[data-c="all"].active  { background:var(--gold);  border-color:var(--gold);  }
-    .f-btn[data-c="문학"].active { background:var(--lit);   border-color:var(--lit);   }
-    .f-btn[data-c="비문학"].active{background:var(--nf);    border-color:var(--nf);    }
-    .f-btn[data-c="수"].active   { background:var(--math);  border-color:var(--math);  }
-    .f-btn[data-c="물"].active   { background:var(--phys);  border-color:var(--phys);  }
-    .f-btn[data-c="화"].active   { background:var(--chem);  border-color:var(--chem);  }
-    .f-btn[data-c="생"].active   { background:var(--bio);   border-color:var(--bio);   }
-    .f-btn[data-c="지"].active   { background:var(--earth); border-color:var(--earth); }
+    .f-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .f-btn.active { color:#fff; border-color:transparent; }
+    .f-btn[data-c="all"].active   { background:var(--text);  }
+    .f-btn[data-c="문학"].active  { background:var(--lit);   }
+    .f-btn[data-c="비문학"].active{ background:var(--nf);    }
+    .f-btn[data-c="수"].active    { background:var(--math);  }
+    .f-btn[data-c="물"].active    { background:var(--phys);  }
+    .f-btn[data-c="화"].active    { background:var(--chem);  }
+    .f-btn[data-c="생"].active    { background:var(--bio);   }
+    .f-btn[data-c="지"].active    { background:var(--earth); }
 
-    /* ── MAIN ────────────────────────────────────────────────────── */
-    .main { max-width:1260px; margin:0 auto; padding:2rem 1.8rem 4rem; }
-    .stats {
-      text-align:center; color:var(--muted);
-      font-size:.82rem; letter-spacing:.1em; text-transform:uppercase;
-      padding:.5rem 0 1.5rem;
-    }
+    /* MAIN */
+    .main { max-width:1260px; margin:0 auto; padding:2rem 1.6rem 4rem; }
+    .stats { font-size:.78rem; color:var(--muted); text-align:center; padding:.4rem 0 1.4rem; }
 
-    /* ── GRID ────────────────────────────────────────────────────── */
-    .grid {
-      display:grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px,1fr));
-      gap:1.4rem;
-    }
+    /* GRID */
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.2rem; }
 
-    /* ── CARD ────────────────────────────────────────────────────── */
+    /* CARD */
     .card {
       background:var(--bg-c); border:1px solid var(--border);
-      border-radius:3px; overflow:hidden;
-      transition:transform .22s, box-shadow .22s;
-      animation: fadeUp .4s ease backwards;
+      border-radius:12px; overflow:hidden;
+      box-shadow:var(--shadow); transition:transform .22s, box-shadow .22s;
+      animation:fadeUp .35s ease backwards;
     }
-    .card:hover {
-      transform:translateY(-4px);
-      box-shadow:0 14px 48px rgba(0,0,0,.5), 0 0 0 1px var(--cat);
-    }
-    .card-stripe { height:3px; background:var(--cat); }
-    .card-body   { padding:1.4rem 1.5rem; }
+    .card:hover { transform:translateY(-3px); box-shadow:var(--shadow-h); }
+    .card-top { height:5px; background:var(--cat); }
+    .card-body { padding:1.3rem 1.4rem; }
     .badge {
-      display:inline-block; padding:.12rem .55rem; border-radius:2px;
-      font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
-      color:#0c0a07; background:var(--cat); margin-bottom:.8rem;
+      display:inline-block; padding:.18rem .65rem; border-radius:4px;
+      font-size:.68rem; font-weight:600; letter-spacing:.06em;
+      color:#fff; background:var(--cat); margin-bottom:.75rem;
     }
-    .card-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:600; line-height:1.35; margin-bottom:.25rem; }
-    .card-title-en { font-style:italic; font-size:.82rem; color:var(--muted); margin-bottom:.2rem; }
-    .card-author { color:var(--muted); font-size:.88rem; margin-bottom:.8rem; }
+    .card-title {
+      font-family:'Noto Serif KR',serif; font-size:1.05rem; font-weight:700;
+      line-height:1.4; margin-bottom:.2rem; color:var(--text);
+    }
+    .card-en { font-size:.75rem; color:var(--muted); margin-bottom:.15rem; font-style:italic; }
+    .card-author { font-size:.78rem; color:var(--muted); margin-bottom:.75rem; }
     .card-desc {
-      font-size:.93rem; opacity:.82; line-height:1.62;
+      font-size:.85rem; color:#4a5060; line-height:1.65;
       display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
     }
     .card-footer {
       display:flex; align-items:center; justify-content:space-between;
-      margin-top:1.1rem; padding-top:.9rem;
-      border-top:1px solid rgba(255,255,255,.05);
+      margin-top:1rem; padding-top:.85rem; border-top:1px solid var(--border); gap:.5rem;
     }
-    .stars { display:flex; gap:4px; align-items:center; }
-    .star { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.1); }
-    .star.on { background:var(--gold); }
-    .diff-label { font-size:.72rem; color:var(--muted); letter-spacing:.08em; margin-left:.5rem; }
-
-    .card-actions { display:flex; gap:.5rem; }
-    .action-btn {
-      background:none; border:1px solid rgba(255,255,255,.1); border-radius:2px;
-      color:var(--muted); font-family:'EB Garamond',serif; font-size:.8rem;
-      letter-spacing:.05em; cursor:pointer; padding:.25rem .7rem;
-      transition:all .2s;
+    .stars { display:flex; gap:3px; align-items:center; }
+    .star { width:8px; height:8px; border-radius:50%; background:#e2e5eb; }
+    .star.on { background:var(--cat); }
+    .diff-label { font-size:.68rem; color:var(--muted); margin-left:.4rem; font-weight:500; }
+    .card-actions { display:flex; gap:.4rem; }
+    .btn {
+      border:1.5px solid var(--border); border-radius:6px; background:#fff;
+      color:var(--muted); font-family:'Noto Sans KR',sans-serif;
+      font-size:.73rem; font-weight:500; cursor:pointer;
+      padding:.28rem .7rem; transition:all .18s;
     }
-    .action-btn:hover { color:var(--text); border-color:var(--border); }
-    .action-btn.primary { border-color:var(--cat); color:var(--cat); }
-    .action-btn.primary:hover { background:var(--cat); color:#0c0a07; }
-    .action-btn.no-pdf { opacity:.35; cursor:not-allowed; }
+    .btn:hover { border-color:var(--text); color:var(--text); }
+    .btn.primary { border-color:var(--cat); color:var(--cat); }
+    .btn.primary:hover { background:var(--cat); color:#fff; }
+    .btn.disabled { opacity:.35; cursor:default; }
 
-    /* ── EXPANDED ────────────────────────────────────────────────── */
+    /* EXPANDED */
     .card-expanded {
       max-height:0; overflow:hidden;
-      transition:max-height .4s ease, opacity .3s;
-      opacity:0; padding:0 1.5rem;
+      transition:max-height .38s ease, opacity .28s;
+      opacity:0; padding:0 1.4rem;
     }
     .card-expanded.open {
-      max-height:500px; opacity:1;
-      padding:0 1.5rem 1.5rem;
-      border-top:1px solid rgba(255,255,255,.05);
+      max-height:520px; opacity:1;
+      padding:0 1.4rem 1.4rem; border-top:1px solid var(--border);
     }
-    .exp-section { margin-top:1rem; }
-    .exp-label { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:.35rem; }
-    .exp-text  { font-size:.93rem; opacity:.85; line-height:1.65; }
-    .exp-rec   { font-style:italic; color:var(--text); opacity:.7; font-size:.9rem; }
+    .exp-row { margin-top:.95rem; }
+    .exp-label {
+      font-size:.65rem; font-weight:600; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--muted); margin-bottom:.3rem;
+    }
+    .exp-text { font-size:.84rem; color:#3a4050; line-height:1.7; }
+    .exp-rec  { font-size:.82rem; color:var(--accent); font-weight:500; }
+    .exp-links { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
+    .exp-link {
+      display:inline-block; padding:.3rem .8rem;
+      border:1.5px solid var(--border); border-radius:6px;
+      font-size:.73rem; font-weight:500; color:var(--muted);
+      text-decoration:none; cursor:pointer; background:#fff; transition:all .18s;
+    }
+    .exp-link:hover { border-color:var(--accent); color:var(--accent); }
+    .exp-link.primary { border-color:var(--cat); color:var(--cat); }
+    .exp-link.primary:hover { background:var(--cat); color:#fff; }
 
-    /* ── PDF MODAL ───────────────────────────────────────────────── */
+    /* MODAL */
     .modal-overlay {
       position:fixed; inset:0; z-index:100;
-      background:rgba(0,0,0,.85);
-      display:none; align-items:center; justify-content:center;
-      padding:1rem;
-      animation:fadeIn .2s ease;
+      background:rgba(28,30,36,.6); backdrop-filter:blur(4px);
+      display:none; align-items:center; justify-content:center; padding:1rem;
     }
     .modal-overlay.open { display:flex; }
     .modal {
-      background:var(--bg-c);
-      border:1px solid var(--border);
-      border-radius:4px;
-      width:min(960px,96vw);
-      height:min(90vh,860px);
-      display:flex; flex-direction:column;
-      overflow:hidden;
+      background:#fff; border-radius:14px;
+      width:min(980px,96vw); height:min(90vh,860px);
+      display:flex; flex-direction:column; overflow:hidden;
+      box-shadow:0 24px 80px rgba(0,0,0,.25);
     }
     .modal-header {
       display:flex; align-items:center; justify-content:space-between;
-      padding:.9rem 1.4rem;
-      border-bottom:1px solid var(--border);
-      flex-shrink:0;
+      padding:.9rem 1.4rem; border-bottom:1px solid var(--border);
+      flex-shrink:0; gap:.8rem;
     }
-    .modal-title { font-family:'Playfair Display',serif; font-size:1.05rem; }
-    .modal-actions { display:flex; gap:.6rem; align-items:center; }
+    .modal-title {
+      font-family:'Noto Serif KR',serif; font-size:1rem; font-weight:700;
+      flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .modal-actions { display:flex; gap:.5rem; align-items:center; flex-shrink:0; }
     .modal-btn {
-      background:none; border:1px solid var(--border); border-radius:2px;
-      color:var(--muted); font-size:.8rem; padding:.25rem .75rem;
-      cursor:pointer; font-family:'EB Garamond',serif; transition:all .2s;
+      padding:.28rem .8rem; border:1.5px solid var(--border);
+      border-radius:6px; background:#fff; color:var(--muted);
+      font-size:.73rem; font-weight:500; cursor:pointer;
       text-decoration:none; display:inline-block;
+      font-family:'Noto Sans KR',sans-serif; transition:all .18s;
     }
-    .modal-btn:hover { color:var(--text); border-color:var(--gold); }
+    .modal-btn:hover { border-color:var(--accent); color:var(--accent); }
     .modal-close {
-      background:none; border:none; color:var(--muted);
-      font-size:1.4rem; cursor:pointer; line-height:1;
-      padding:.1rem .4rem; border-radius:2px;
-      transition:color .2s;
+      background:none; border:none; color:var(--muted); font-size:1.3rem;
+      cursor:pointer; line-height:1; border-radius:6px;
+      padding:.15rem .4rem; transition:background .15s;
     }
-    .modal-close:hover { color:var(--text); }
-    .modal-body { flex:1; position:relative; }
-    .modal-body iframe {
-      width:100%; height:100%; border:none; display:block;
-    }
-    .modal-no-pdf {
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      height:100%; gap:1rem; color:var(--muted); text-align:center; padding:2rem;
-    }
-    .modal-no-pdf .icon { font-size:3rem; }
-    .modal-no-pdf p { font-size:.95rem; max-width:420px; line-height:1.6; }
-    .modal-no-pdf a { color:var(--gold); }
+    .modal-close:hover { background:var(--bg); color:var(--text); }
+    .modal-body { flex:1; }
+    .modal-body iframe { width:100%; height:100%; border:none; display:block; }
 
-    /* ── NO RESULTS ──────────────────────────────────────────────── */
+    /* SETUP BANNER */
+    .setup-banner {
+      background:#eff4ff; border:1px solid rgba(29,78,216,.2);
+      border-radius:10px; padding:1rem 1.3rem; margin-bottom:1.4rem;
+      font-size:.82rem; line-height:1.75; position:relative;
+    }
+    .setup-banner h3 { font-size:.88rem; font-weight:700; margin-bottom:.3rem; color:var(--accent); }
+    .setup-banner code {
+      background:rgba(29,78,216,.1); padding:.05rem .35rem;
+      border-radius:4px; font-size:.78rem; font-family:monospace; color:var(--accent);
+    }
+    .close-setup {
+      position:absolute; top:.8rem; right:1rem;
+      background:none; border:none; color:var(--muted); cursor:pointer; font-size:1.1rem;
+    }
     .empty {
       grid-column:1/-1; text-align:center;
-      padding:5rem; color:var(--muted); font-style:italic; font-size:1.1rem;
+      padding:5rem; color:var(--muted); font-size:.95rem;
     }
 
-    /* ── SETUP BANNER ────────────────────────────────────────────── */
-    .setup-banner {
-      background: rgba(200,146,42,.06);
-      border: 1px solid rgba(200,146,42,.25);
-      border-radius:3px;
-      padding:1.2rem 1.6rem;
-      margin-bottom:1.6rem;
-      font-size:.9rem;
-      line-height:1.7;
-    }
-    .setup-banner h3 { font-family:'Playfair Display',serif; font-size:1.05rem; margin-bottom:.5rem; color:var(--gold); }
-    .setup-banner code {
-      background:rgba(255,255,255,.07); padding:.1rem .4rem; border-radius:2px;
-      font-size:.85rem; font-family:monospace;
-    }
-    .setup-banner .close-setup {
-      float:right; background:none; border:none; color:var(--muted);
-      cursor:pointer; font-size:1.1rem; margin-left:1rem;
-    }
-
-    /* ── FOOTER ──────────────────────────────────────────────────── */
+    /* FOOTER */
     footer {
-      border-top:1px solid var(--border); padding:2rem;
-      text-align:center; color:var(--muted); font-size:.8rem; line-height:1.8;
+      border-top:1px solid var(--border); padding:1.8rem 2rem;
+      text-align:center; color:var(--muted);
+      font-size:.75rem; line-height:1.9; background:#fff;
     }
-    footer a { color:var(--gold); text-decoration:none; }
+    footer a { color:var(--accent); text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    .made-by { margin-top:.6rem; font-size:.68rem; color:#c0c4ce; letter-spacing:.04em; }
 
-    /* ── ANIMATIONS ──────────────────────────────────────────────── */
-    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    /* ANIMATION */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
 
-    /* ── RESPONSIVE ──────────────────────────────────────────────── */
+    /* RESPONSIVE */
     @media(max-width:620px){
-      .main{padding:1.2rem 1rem 3rem;}
+      .main{padding:1.2rem .9rem 3rem;}
       .grid{grid-template-columns:1fr;}
-      .filter-bar{gap:.3rem;padding:.7rem .8rem;}
-      .f-btn{font-size:.88rem;padding:.3rem .85rem;}
+      .filter-bar{gap:.3rem;padding:.6rem .8rem;}
+      .f-btn{font-size:.73rem;padding:.25rem .75rem;}
     }
   </style>
 </head>
 <body>
 
-<!-- ══ HEADER ═══════════════════════════════════════════════════════ -->
 <header>
-  <div class="lib-wordmark">구텐베르크 열람실</div>
-  <div class="lib-sub">Project Gutenberg 선정 도서관 · 35권</div>
-  <div class="ornament">✦</div>
+  <div class="school-badge">⚗️ GYEONGNAM SCIENCE HIGH SCHOOL</div>
+  <div class="lib-title">경남과학고 <span>온라인 도서관</span></div>
+  <div class="lib-sub">Project Gutenberg 선정 도서 35권 · 분야별 무료 열람</div>
   <div class="search-wrap">
-    <input class="search-input" id="search" type="text"
-           placeholder="제목·저자·키워드로 검색…" autocomplete="off">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search" type="text"
+             placeholder="제목, 저자, 키워드로 검색…" autocomplete="off">
+    </div>
   </div>
 </header>
 
-<!-- ══ FILTER BAR ════════════════════════════════════════════════════ -->
 <nav class="filter-bar" id="filterBar">
   <button class="f-btn active" data-c="all">전체</button>
-  <button class="f-btn" data-c="문학">문학</button>
-  <button class="f-btn" data-c="비문학">비문학</button>
-  <button class="f-btn" data-c="수">수학</button>
-  <button class="f-btn" data-c="물">물리</button>
-  <button class="f-btn" data-c="화">화학</button>
-  <button class="f-btn" data-c="생">생물</button>
-  <button class="f-btn" data-c="지">지구과학</button>
+  <button class="f-btn" data-c="문학">📖 문학</button>
+  <button class="f-btn" data-c="비문학">📜 비문학</button>
+  <button class="f-btn" data-c="수">📐 수학</button>
+  <button class="f-btn" data-c="물">⚛️ 물리</button>
+  <button class="f-btn" data-c="화">🧪 화학</button>
+  <button class="f-btn" data-c="생">🌿 생물</button>
+  <button class="f-btn" data-c="지">🌍 지구과학</button>
 </nav>
 
-<!-- ══ MAIN ══════════════════════════════════════════════════════════ -->
 <main class="main">
   <div id="setupBanner" class="setup-banner">
     <button class="close-setup" onclick="document.getElementById('setupBanner').remove()">×</button>
     <h3>📁 구글 드라이브 연동 안내</h3>
-    PDF를 구글 드라이브에 올린 뒤, 각 파일을 우클릭 → <strong>공유</strong> → <strong>링크 복사</strong>.<br>
-    URL 중 <code>https://drive.google.com/file/d/<strong>[여기가 FILE_ID]</strong>/view</code> 부분을 복사해<br>
-    이 파일 상단 <code>DRIVE_IDS</code> 객체에 붙여넣으면 PDF 뷰어가 활성화됩니다.<br>
-    아직 등록되지 않은 책은 회색 버튼으로 표시됩니다.
+    PDF를 구글 드라이브에 업로드한 뒤, 각 파일 우클릭 → <strong>공유</strong> → <strong>링크 복사</strong>.<br>
+    URL 중 <code>https://drive.google.com/file/d/<strong>[FILE_ID]</strong>/view</code> 의 FILE_ID 부분을 복사해<br>
+    이 파일 하단 <code>DRIVE_IDS</code> 객체에 붙여넣으면 PDF 뷰어가 활성화됩니다.
   </div>
   <div class="stats" id="stats"></div>
-  <div class="grid" id="grid"></div>
+  <div class="grid"  id="grid"></div>
 </main>
 
-<!-- ══ PDF MODAL ═════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="modalTitle">—</div>
+      <div class="modal-title" id="modalTitle"></div>
       <div class="modal-actions">
-        <a id="modalDlBtn" class="modal-btn" href="#" target="_blank">⬇ 다운로드</a>
-        <a id="modalOpenBtn" class="modal-btn" href="#" target="_blank">↗ 드라이브에서 열기</a>
-        <button class="modal-close" onclick="closeModal()">×</button>
+        <a id="modalDl"   class="modal-btn" href="#" target="_blank">⬇ 다운로드</a>
+        <a id="modalOpen" class="modal-btn" href="#" target="_blank">↗ 새 탭에서 열기</a>
+        <button class="modal-close" onclick="closeModal()">✕</button>
       </div>
     </div>
-    <div class="modal-body" id="modalBody">
-      <iframe id="modalFrame" src="" allowfullscreen></iframe>
-    </div>
+    <div class="modal-body"><iframe id="modalFrame" src="" allowfullscreen></iframe></div>
   </div>
 </div>
 
 <footer>
   <p>모든 도서는 <a href="https://www.gutenberg.org" target="_blank">Project Gutenberg</a>에서 무료로 제공됩니다.</p>
-  <p style="margin-top:.4rem;">PDF는 구글 드라이브를 통해 제공됩니다. 뷰어가 느릴 경우 ↗ 버튼으로 드라이브에서 직접 여세요.</p>
+  <p>PDF는 구글 드라이브를 통해 제공됩니다. 뷰어가 느릴 경우 ↗ 버튼으로 직접 여세요.</p>
+  <p class="made-by">made by 42nd 배부건</p>
 </footer>
 
 <script>
-/* ══════════════════════════════════════════════════════════════════
-   ★ 여기에 구글 드라이브 파일 ID를 입력하세요 ★
-   
-   방법: 구글 드라이브에서 PDF 우클릭 → 공유 → 링크 복사
-   URL: https://drive.google.com/file/d/[FILE_ID]/view
-                                          ^^^^^^^^
-   이 부분(FILE_ID)을 복사해 붙여넣으세요.
-   파일을 아직 업로드하지 않은 항목은 빈 문자열("")로 두면 됩니다.
-══════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   ★ 구글 드라이브 파일 ID 입력
+   drive.google.com/file/d/[FILE_ID]/view 에서 FILE_ID 복사 후 붙여넣기
+══════════════════════════════════════════════════════════════ */
 const DRIVE_IDS = {
-  // 문학
-  "오만과_편견":        "",   // Pride and Prejudice
-  "허클베리핀":         "",   // Adventures of Huckleberry Finn
-  "도리언그레이":       "",   // The Picture of Dorian Gray
-  "죄와벌":             "",   // Crime and Punishment
-  "프랑켄슈타인":       "",   // Frankenstein
-
-  // 비문학
-  "월든":               "",   // Walden
-  "손자병법":           "",   // The Art of War
-  "상식론":             "",   // Common Sense
-  "명상록":             "",   // Meditations
-  "흑인의영혼":         "",   // The Souls of Black Folk
-
-  // 수학
-  "유클리드원론":       "",   // Elements
-  "플랫랜드":           "",   // Flatland
-  "사유의법칙":         "",   // Laws of Thought
-  "수학의오락":         "",   // Amusements in Mathematics
-  "수학의철학":         "",   // Philosophy of Mathematics
-
-  // 물리
-  "상대성이론":         "",   // Relativity - Einstein
-  "두과학":             "",   // Two New Sciences - Galileo
-  "광학":               "",   // Opticks - Newton
-  "물질과운동":         "",   // Matter and Motion - Maxwell
-  "대중과학강연":       "",   // Popular Scientific Lectures - Mach
-
-  // 화학
-  "회의적화학자":       "",   // The Sceptical Chymist
-  "화학원론":           "",   // Elements of Chemistry
-  "양초의화학":         "",   // Chemical History of a Candle
-  "연금술":             "",   // Alchemy: Ancient and Modern
-  "식물의화학":         "",   // Chemistry of Plant Life
-
-  // 생물
-  "종의기원":           "",   // On the Origin of Species
-  "인간의유래":         "",   // The Descent of Man
-  "비글호항해기":       "",   // Voyage of the Beagle
-  "감정표현":           "",   // Expression of Emotions
-  "지렁이의활동":       "",   // Formation of Vegetable Mould
-
-  // 지구과학
-  "바다의자연지리학":   "",   // Physical Geography of the Sea
-  "코스모스":           "",   // Cosmos - Humboldt
-  "산호초":             "",   // Coral Reefs - Darwin
-  "알프스빙하":         "",   // Glaciers of the Alps
-  "지구중심":           "",   // Journey to the Centre of the Earth
+  "오만과_편견":"","허클베리핀":"","도리언그레이":"","죄와벌":"","프랑켄슈타인":"",
+  "월든":"","손자병법":"","상식론":"","명상록":"","흑인의영혼":"",
+  "유클리드원론":"","플랫랜드":"","사유의법칙":"","수학의오락":"","수학의철학":"",
+  "상대성이론":"","두과학":"","광학":"","물질과운동":"","대중과학강연":"",
+  "회의적화학자":"","화학원론":"","양초의화학":"","연금술":"","식물의화학":"",
+  "종의기원":"","인간의유래":"","비글호항해기":"","감정표현":"","지렁이의활동":"",
+  "바다의자연지리학":"","코스모스":"","산호초":"","알프스빙하":"","지구중심":"",
 };
 
-/* ══ 책 데이터 ══════════════════════════════════════════════════ */
-const CAT_COLOR = { '문학':'#c2784a','비문학':'#8968a8','수':'#4a7fc0','물':'#4a9e9e','화':'#b05050','생':'#4e9e50','지':'#907840' };
-const CAT_KO    = { '문학':'문학','비문학':'비문학','수':'수학','물':'물리','화':'화학','생':'생물','지':'지구과학' };
-const DIFF_LBL  = ['','입문','초급','중급','고급','전문'];
+const CAT_COLOR={'문학':'#c2603a','비문학':'#7c52b0','수':'#2563eb','물':'#0891b2','화':'#dc2626','생':'#16a34a','지':'#b45309'};
+const CAT_KO={'문학':'문학','비문학':'비문학','수':'수학','물':'물리','화':'화학','생':'생물','지':'지구과학'};
+const DIFF_LBL=['','입문','초급','중급','고급','전문'];
 
-const books = [
-{c:'문학', k:'오만과_편견',     ko:'오만과 편견',               en:'Pride and Prejudice',                          au:'Jane Austen',           yr:1813,  d:2,
+const books=[
+{c:'문학',k:'오만과_편견',ko:'오만과 편견',en:'Pride and Prejudice',au:'Jane Austen',yr:1813,d:2,
  desc:'영국 리전시 시대를 배경으로 베넷 가의 차녀 엘리자베스와 다아시 사이의 애증을 통해 계급·결혼·도덕을 예리하게 풍자한 작품.',
- interp:'자유간접화법(free indirect discourse)의 탁월한 사용으로 문체사에서도 중요하다. \'오만\'은 다아시를, \'편견\'은 엘리자베스를 상징하며 두 결함의 극복이 서사의 중심이다. 페미니즘 문학의 선구자로도 평가받는다.',
- rec:'영문학 입문자, 고전소설 애호가, 페미니즘 문학 관심자', pg:'https://www.gutenberg.org/ebooks/1342'},
-
-{c:'문학', k:'허클베리핀',      ko:'허클베리 핀의 모험',         en:'Adventures of Huckleberry Finn',               au:'Mark Twain',            yr:1884,  d:2,
+ interp:'자유간접화법(free indirect discourse)의 탁월한 사용으로 문체사에서도 중요하다. \'오만\'은 다아시를, \'편견\'은 엘리자베스를 상징하며 두 결함의 극복이 서사의 중심이다.',
+ rec:'영문학 입문자, 고전소설 애호가, 페미니즘 문학 관심자',pg:'https://www.gutenberg.org/ebooks/1342'},
+{c:'문학',k:'허클베리핀',ko:'허클베리 핀의 모험',en:'Adventures of Huckleberry Finn',au:'Mark Twain',yr:1884,d:2,
  desc:'미시시피 강을 배경으로 소년 허크와 도망 노예 짐의 모험을 담은 작품. 미국 남부의 인종차별과 사회적 위선을 신랄하게 비판한다.',
- interp:'헤밍웨이가 \'모든 현대 미국 문학은 이 책에서 시작된다\'고 평한 작품. 방언 사용을 통한 사실주의, 허크의 도덕적 성장이 핵심 주제다.',
- rec:'미국 문학 입문자, 청소년, 사회 비판 문학 관심자', pg:'https://www.gutenberg.org/ebooks/76'},
-
-{c:'문학', k:'도리언그레이',    ko:'도리언 그레이의 초상',       en:'The Picture of Dorian Gray',                   au:'Oscar Wilde',           yr:1890,  d:2,
+ interp:'헤밍웨이가 \'모든 현대 미국 문학은 이 책에서 시작된다\'고 평한 작품. 방언 사용을 통한 사실주의와 허크의 도덕적 성장이 핵심 주제다.',
+ rec:'미국 문학 입문자, 청소년, 사회 비판 문학 관심자',pg:'https://www.gutenberg.org/ebooks/76'},
+{c:'문학',k:'도리언그레이',ko:'도리언 그레이의 초상',en:'The Picture of Dorian Gray',au:'Oscar Wilde',yr:1890,d:2,
  desc:'영원한 젊음을 얻은 대신 초상화가 늙어가는 청년 도리언의 타락을 그린 고딕 소설. 유미주의와 쾌락주의의 극단을 탐구한다.',
- interp:'와일드의 \'예술을 위한 예술\' 철학이 투영된 작품. 동성애 코드와 퇴폐미학이 당대 검열을 비켜가기 위해 고딕 형식을 빌렸다는 독법도 주목할 만하다.',
- rec:'철학적 소설 선호자, 고딕 문학 애호가, 유미주의 탐구자', pg:'https://www.gutenberg.org/ebooks/174'},
-
-{c:'문학', k:'죄와벌',          ko:'죄와 벌',                    en:'Crime and Punishment',                         au:'Fyodor Dostoevsky',     yr:1866,  d:4,
- desc:'가난한 대학생 라스콜니코프가 전당포 노파를 살인하고 죄책감과 싸우는 과정을 그린 심리 소설. 초인 사상의 오만과 비극적 귀결을 탐구한다.',
+ interp:'와일드의 \'예술을 위한 예술\' 철학이 투영된 작품. 동성애 코드와 퇴폐미학이 고딕 형식 안에 교묘하게 녹아 있다.',
+ rec:'철학적 소설 선호자, 고딕 문학 애호가, 유미주의 탐구자',pg:'https://www.gutenberg.org/ebooks/174'},
+{c:'문학',k:'죄와벌',ko:'죄와 벌',en:'Crime and Punishment',au:'Fyodor Dostoevsky',yr:1866,d:4,
+ desc:'가난한 대학생 라스콜니코프가 전당포 노파를 살인하고 죄책감과 싸우는 과정을 그린 심리 소설.',
  interp:'실존주의 문학의 선구적 작품. 라스콜니코프의 내면 독백은 현대 심리소설 기법의 원형이며, 소냐를 통한 구원의 가능성이 서사를 완성한다.',
- rec:'심리소설 애호가, 철학 문학 관심자, 러시아 문학 입문자', pg:'https://www.gutenberg.org/ebooks/2554'},
+ rec:'심리소설 애호가, 철학 문학 관심자, 러시아 문학 입문자',pg:'https://www.gutenberg.org/ebooks/2554'},
+{c:'문학',k:'프랑켄슈타인',ko:'프랑켄슈타인',en:'Frankenstein; or, The Modern Prometheus',au:'Mary Shelley',yr:1818,d:2,
+ desc:'과학자 빅터 프랑켄슈타인이 생명을 창조하지만 피조물을 버리고 비극적 결말을 맞는 이야기. 근대 SF 고딕 소설의 효시.',
+ interp:'창조자와 피조물의 갈등은 현대 AI 윤리 논의에도 직접적인 시사점을 제공한다. 액자식 구조와 다중 서술자가 서사에 깊이를 더한다.',
+ rec:'SF/고딕 문학 입문자, 과학윤리 관심자',pg:'https://www.gutenberg.org/ebooks/84'},
 
-{c:'문학', k:'프랑켄슈타인',    ko:'프랑켄슈타인',               en:'Frankenstein; or, The Modern Prometheus',      au:'Mary Shelley',          yr:1818,  d:2,
- desc:'과학자 빅터 프랑켄슈타인이 생명을 창조하지만 피조물을 버리고 비극적 결말을 맞는 이야기. 과학의 오만과 창조자의 책임을 다룬 SF 고딕 소설의 효시.',
- interp:'근대 SF 장르의 출발점. 창조자와 피조물의 갈등은 현대 AI 윤리 논의에도 직접적인 시사점을 제공한다. 액자식 구조와 다중 서술자가 서사에 깊이를 더한다.',
- rec:'SF/고딕 문학 입문자, 과학윤리 관심자, 낭만주의 문학 탐구자', pg:'https://www.gutenberg.org/ebooks/84'},
-
-{c:'비문학', k:'월든',          ko:'월든',                       en:'Walden; or, Life in the Woods',                au:'Henry David Thoreau',   yr:1854,  d:3,
+{c:'비문학',k:'월든',ko:'월든',en:'Walden; or, Life in the Woods',au:'Henry David Thoreau',yr:1854,d:3,
  desc:'2년간 숲속 오두막 생활을 통해 자립·간소한 삶·자연과의 합일을 탐구한 에세이. 초월주의 운동의 대표 작품.',
  interp:'자본주의적 시간 관리에 대한 근본적 저항. 시민 불복종 운동과 환경운동의 사상적 원류로 간디와 킹 목사에게도 영향을 미쳤다.',
- rec:'자연주의·미니멀리즘 관심자, 철학 에세이 애호가, 환경론자', pg:'https://www.gutenberg.org/ebooks/205'},
-
-{c:'비문학', k:'손자병법',      ko:'손자병법',                   en:'The Art of War',                               au:'손자 (Sun Tzu)',        yr:'기원전 500년경', d:2,
- desc:'고대 중국의 군사 전략서. 13편으로 구성되어 전쟁의 원리·전략·전술을 논한다. 현대 경영·경쟁 전략의 고전.',
+ rec:'자연주의·미니멀리즘 관심자, 철학 에세이 애호가',pg:'https://www.gutenberg.org/ebooks/205'},
+{c:'비문학',k:'손자병법',ko:'손자병법',en:'The Art of War',au:'손자 (Sun Tzu)',yr:'기원전 500년경',d:2,
+ desc:'고대 중국의 군사 전략서. 13편으로 구성되어 전쟁의 원리·전략·전술을 논한다.',
  interp:'\'싸우지 않고 이기는 것이 최고의 승리\'라는 역설적 전쟁관이 핵심. 불확실성 속 의사결정에 관한 통찰은 여전히 유효하다.',
- rec:'전략·경영·역사 관심자, 동양 고전 입문자', pg:'https://www.gutenberg.org/ebooks/132'},
-
-{c:'비문학', k:'상식론',        ko:'상식론',                     en:'Common Sense',                                 au:'Thomas Paine',          yr:1776,  d:2,
- desc:'미국 독립운동 직전 발표된 팸플릿. 군주제 타파와 공화정 수립을 대중적 언어로 설득력 있게 주장했으며, 발간 3개월 만에 10만 부 이상 팔렸다.',
- interp:'계몽주의 정치 사상의 대중화에 결정적 기여. 복잡한 철학적 논거를 평이한 언어로 풀어낸 최초의 \'대중 정치 팸플릿\'.',
- rec:'정치철학·미국 역사 관심자, 민주주의 사상 탐구자', pg:'https://www.gutenberg.org/ebooks/147'},
-
-{c:'비문학', k:'명상록',        ko:'명상록',                     en:'Meditations',                                  au:'Marcus Aurelius',       yr:'170년경', d:2,
- desc:'로마 황제 마르쿠스 아우렐리우스가 개인 수련을 위해 남긴 스토아 철학의 정수. 덕·이성·감정 절제에 관한 성찰이 담겨 있다.',
- interp:'공개 출판 목적 없이 쓰인 개인 일지. 스토아 철학을 삶에 적용하는 가장 실용적인 고대 텍스트로, 권력자가 권력 앞에서 스스로를 검속하는 모습이 인상적이다.',
- rec:'스토아 철학·자기계발 관심자, 실용 철학 입문자', pg:'https://www.gutenberg.org/ebooks/2680'},
-
-{c:'비문학', k:'흑인의영혼',    ko:'흑인의 영혼',                en:'The Souls of Black Folk',                      au:'W.E.B. Du Bois',        yr:1903,  d:3,
- desc:'이중 의식(double consciousness) 개념으로 미국 흑인의 심리적·사회적 조건을 탐구한 에세이 모음. 민권 운동의 사상적 토대.',
+ rec:'전략·경영·역사 관심자, 동양 고전 입문자',pg:'https://www.gutenberg.org/ebooks/132'},
+{c:'비문학',k:'상식론',ko:'상식론',en:'Common Sense',au:'Thomas Paine',yr:1776,d:2,
+ desc:'미국 독립운동 직전 발표된 팸플릿. 군주제 타파와 공화정 수립을 대중적 언어로 설득력 있게 주장했다.',
+ interp:'계몽주의 정치 사상의 대중화에 결정적 기여. 최초의 \'대중 정치 팸플릿\'으로 평가받는다.',
+ rec:'정치철학·미국 역사 관심자, 민주주의 사상 탐구자',pg:'https://www.gutenberg.org/ebooks/147'},
+{c:'비문학',k:'명상록',ko:'명상록',en:'Meditations',au:'Marcus Aurelius',yr:'170년경',d:2,
+ desc:'로마 황제 마르쿠스 아우렐리우스가 개인 수련을 위해 남긴 스토아 철학의 정수.',
+ interp:'공개 출판 목적 없이 쓰인 개인 일지. 스토아 철학을 삶에 적용하는 가장 실용적인 고대 텍스트다.',
+ rec:'스토아 철학·자기계발 관심자, 실용 철학 입문자',pg:'https://www.gutenberg.org/ebooks/2680'},
+{c:'비문학',k:'흑인의영혼',ko:'흑인의 영혼',en:'The Souls of Black Folk',au:'W.E.B. Du Bois',yr:1903,d:3,
+ desc:'이중 의식(double consciousness) 개념으로 미국 흑인의 심리적·사회적 조건을 탐구한 에세이 모음.',
  interp:'사회학·문화비평·자서전의 경계를 허문 혁신적 형식. 오늘날 비판적 인종이론의 선구적 텍스트로 읽힌다.',
- rec:'사회학·역사·비판적 인종이론 관심자, 미국 역사 탐구자', pg:'https://www.gutenberg.org/ebooks/408'},
+ rec:'사회학·역사·비판적 인종이론 관심자',pg:'https://www.gutenberg.org/ebooks/408'},
 
-{c:'수', k:'유클리드원론',      ko:'유클리드 원론',              en:'Elements',                                     au:'Euclid',                yr:'기원전 300년경', d:4,
- desc:'공리로부터 기하학적 명제를 엄밀하게 증명하는 체계를 13권으로 제시. 수학적 논증의 원형으로 2,000년 이상 교과서로 사용되었다.',
- interp:'\'공리 체계로부터의 연역\'이라는 논리 구조의 완성. 비유클리드 기하학 등장 이전까지 수학의 절대적 기준점이었으며, 그 붕괴 과정 자체가 수학사의 가장 극적인 사건이다.',
- rec:'수학 전공자, 논리학·수학기초론 관심자', pg:'https://www.gutenberg.org/ebooks/21076'},
+{c:'수',k:'유클리드원론',ko:'유클리드 원론',en:'Elements',au:'Euclid',yr:'기원전 300년경',d:4,
+ desc:'공리로부터 기하학적 명제를 엄밀하게 증명하는 체계를 13권으로 제시. 2,000년 이상 수학 교과서로 사용된 논증의 원형.',
+ interp:'비유클리드 기하학 등장 이전까지 수학의 절대적 기준점. 그 붕괴 과정 자체가 수학사의 가장 극적인 사건이다.',
+ rec:'수학 전공자, 논리학·수학기초론 관심자',pg:'https://www.gutenberg.org/ebooks/21076'},
+{c:'수',k:'플랫랜드',ko:'플랫랜드',en:'Flatland: A Romance of Many Dimensions',au:'Edwin Abbott Abbott',yr:1884,d:1,
+ desc:'2차원 세계에 사는 정사각형의 눈을 통해 차원의 개념과 사회적 위계를 탐구하는 수학적 우화.',
+ interp:'고차원 공간을 직관적으로 이해하는 탁월한 입문서. 빅토리아 시대 계급제도와 성차별에 대한 풍자가 함께 담겨 있다.',
+ rec:'수학·기하학 입문자, 청소년, 수학적 상상력을 키우고 싶은 독자',pg:'https://www.gutenberg.org/ebooks/201'},
+{c:'수',k:'사유의법칙',ko:'사유의 법칙에 관한 연구',en:'An Investigation of the Laws of Thought',au:'George Boole',yr:1854,d:5,
+ desc:'수학적 기호와 연산으로 논리적 추론을 형식화. 현대 디지털 컴퓨터 이진 논리의 근간인 불 대수(Boolean algebra)를 정립했다.',
+ interp:'모든 디지털 회로의 사상적 원점. 수학과 논리학의 통합을 처음으로 엄밀하게 시도한 역사적 텍스트다.',
+ rec:'수학기초론·논리학·컴퓨터과학 관심자',pg:'https://www.gutenberg.org/ebooks/15114'},
+{c:'수',k:'수학의오락',ko:'수학의 오락',en:'Amusements in Mathematics',au:'H.E. Dudeney',yr:1917,d:2,
+ desc:'수백 가지 수학 퍼즐과 문제를 모아놓은 책. 산술·기하·조합론 등 다양한 분야의 문제를 재미있고 독창적으로 제시한다.',
+ interp:'수학을 놀이로 접근하는 퍼즐 문화의 고전. 엄밀한 증명보다 수학적 직관을 키우는 데 탁월하다.',
+ rec:'수학 퍼즐 애호가, 수학에 흥미를 갖고 싶은 독자, 교육자',pg:'https://www.gutenberg.org/ebooks/16713'},
+{c:'수',k:'수학의철학',ko:'수학의 철학',en:'The Philosophy of Mathematics',au:'Auguste Comte',yr:1851,d:4,
+ desc:'실증주의 철학자 콩트가 수학의 본질·분류·과학에서의 역할을 논한 책.',
+ interp:'수학이 왜 모든 과학의 언어인지를 철학적으로 정당화하려는 시도. 수학과 과학의 관계를 역사적으로 이해하는 데 유용하다.',
+ rec:'수학철학·과학철학 관심자, 수학·철학 복수 전공자',pg:'https://www.gutenberg.org/ebooks/39803'},
 
-{c:'수', k:'플랫랜드',          ko:'플랫랜드',                   en:'Flatland: A Romance of Many Dimensions',       au:'Edwin Abbott Abbott',   yr:1884,  d:1,
- desc:'2차원 세계에 사는 정사각형의 눈을 통해 차원의 개념과 사회적 위계를 탐구하는 수학적 우화. 수학 소설이자 예리한 사회 비판이다.',
- interp:'고차원 공간을 직관적으로 이해하는 탁월한 입문서. 빅토리아 시대 계급제도와 성차별에 대한 날카로운 풍자가 함께 담겨 있다.',
- rec:'수학·기하학 입문자, 수학적 상상력을 키우고 싶은 독자, 청소년', pg:'https://www.gutenberg.org/ebooks/201'},
-
-{c:'수', k:'사유의법칙',        ko:'사유의 법칙에 관한 연구',    en:'An Investigation of the Laws of Thought',      au:'George Boole',          yr:1854,  d:5,
- desc:'수학적 기호와 연산을 이용해 논리적 추론 과정을 형식화. 현대 디지털 컴퓨터 이진 논리의 근간이 된 불 대수(Boolean algebra)를 정립했다.',
- interp:'모든 디지털 회로의 사상적 원점. 수학과 논리학의 통합을 처음으로 엄밀하게 시도한 역사적 텍스트로, 컴퓨터 과학의 철학적 기원이다.',
- rec:'수학기초론·논리학·컴퓨터과학 관심자, 수학 전공자', pg:'https://www.gutenberg.org/ebooks/15114'},
-
-{c:'수', k:'수학의오락',        ko:'수학의 오락',                en:'Amusements in Mathematics',                    au:'H.E. Dudeney',          yr:1917,  d:2,
- desc:'수백 가지 수학 퍼즐과 문제를 모아놓은 책. 산술·기하·조합론 등 다양한 분야의 문제를 재미있고 독창적인 방식으로 제시한다.',
- interp:'수학을 놀이로 접근하는 퍼즐 문화의 고전. 엄밀한 증명보다 수학적 직관을 키우는 데 탁월하며, 수학 교육에 시사하는 바가 크다.',
- rec:'수학 퍼즐 애호가, 수학에 흥미를 갖고 싶은 독자, 교육자', pg:'https://www.gutenberg.org/ebooks/16713'},
-
-{c:'수', k:'수학의철학',        ko:'수학의 철학',                en:'The Philosophy of Mathematics',                au:'Auguste Comte',         yr:1851,  d:4,
- desc:'실증주의 철학자 콩트가 수학의 본질·분류·과학에서의 역할을 논한 책. 수학적 지식의 철학적 기초와 과학 체계 내 위치를 탐구한다.',
- interp:'수학이 왜 모든 과학의 언어인지를 철학적으로 정당화하려는 시도. 수학과 과학의 관계를 역사적으로 이해하는 데 유용한 텍스트다.',
- rec:'수학철학·과학철학 관심자, 수학·철학 복수 전공자', pg:'https://www.gutenberg.org/ebooks/39803'},
-
-{c:'물', k:'상대성이론',        ko:'상대성: 특수 및 일반 이론',  en:'Relativity: The Special and General Theory',   au:'Albert Einstein',       yr:1916,  d:3,
+{c:'물',k:'상대성이론',ko:'상대성: 특수 및 일반 이론',en:'Relativity: The Special and General Theory',au:'Albert Einstein',yr:1916,d:3,
  desc:'아인슈타인이 대중을 위해 직접 쓴 상대성이론 해설서. 수식을 최소화하고 사고 실험을 통해 핵심 개념을 설명한다.',
- interp:'절대적 시공간 개념의 붕괴와 새로운 물리학 세계관의 출발점. 원저자가 직접 설명하기에 번역이나 해설서보다 순수한 사유 과정을 따라가는 독보적인 경험을 준다.',
- rec:'물리학 입문자, 상대성이론 개론을 원하는 독자', pg:'https://www.gutenberg.org/ebooks/5001'},
-
-{c:'물', k:'두과학',            ko:'새로운 두 과학에 관한 대화', en:'Dialogues Concerning Two New Sciences',        au:'Galileo Galilei',       yr:1638,  d:4,
+ interp:'절대적 시공간 개념의 붕괴와 새로운 물리학 세계관의 출발점. 원저자의 직접 서술이기에 순수한 사유 과정을 따라가는 독보적 경험을 준다.',
+ rec:'물리학 입문자, 상대성이론 개론을 원하는 독자',pg:'https://www.gutenberg.org/ebooks/5001'},
+{c:'물',k:'두과학',ko:'새로운 두 과학에 관한 대화',en:'Dialogues Concerning Two New Sciences',au:'Galileo Galilei',yr:1638,d:4,
  desc:'대화 형식으로 재료역학과 운동학을 다룬 근대 물리학의 출발점. 낙체 법칙·관성의 원리 등을 처음으로 체계적으로 논증했다.',
- interp:'실험과 수학적 분석을 결합한 근대 과학 방법론의 원형. 종교적 권위에서 벗어나 자연을 수학적으로 기술하려는 혁명적 시도.',
- rec:'과학사·고전역학 관심자, 물리학 전공자', pg:'https://www.gutenberg.org/ebooks/37729'},
-
-{c:'물', k:'광학',              ko:'광학',                       en:'Opticks',                                      au:'Isaac Newton',          yr:1704,  d:4,
- desc:'빛의 반사·굴절·분산·색 이론을 실험을 통해 탐구한 뉴턴의 역작. 《프린키피아》보다 접근하기 쉬운 문체로 쓰였다.',
- interp:'실험 방법론으로서 과학사에서 중요한 위치를 차지한다. 말미의 \'질문들\'은 뉴턴의 사변적 사고를 엿볼 수 있는 흥미로운 부분이다.',
- rec:'광학·과학사 관심자, 물리학 전공자', pg:'https://www.gutenberg.org/ebooks/33504'},
-
-{c:'물', k:'물질과운동',        ko:'물질과 운동',                en:'Matter and Motion',                            au:'James Clerk Maxwell',   yr:1876,  d:3,
- desc:'물질·운동·힘에 관한 고전역학의 기본 개념을 명료하게 정리한 입문서. 전자기학으로 유명한 맥스웰이 쓴 물리학 기초 텍스트.',
- interp:'개념적 명료성과 철학적 깊이를 동시에 갖춘 드문 입문서로, 맥스웰 특유의 사고 방식을 엿볼 수 있다.',
- rec:'물리학 기초 관심자, 고전역학 입문자', pg:'https://www.gutenberg.org/ebooks/14965'},
-
-{c:'물', k:'대중과학강연',      ko:'대중 과학 강연',             en:'Popular Scientific Lectures',                  au:'Ernst Mach',            yr:1895,  d:2,
+ interp:'실험과 수학적 분석을 결합한 근대 과학 방법론의 원형. 뉴턴 역학의 직접적 토대이다.',
+ rec:'과학사·고전역학 관심자, 물리학 전공자',pg:'https://www.gutenberg.org/ebooks/37729'},
+{c:'물',k:'광학',ko:'광학',en:'Opticks',au:'Isaac Newton',yr:1704,d:4,
+ desc:'빛의 반사·굴절·분산·색 이론을 실험을 통해 탐구한 뉴턴의 역작.',
+ interp:'실험 방법론으로서 과학사에서 중요한 위치를 차지한다. 말미의 \'질문들\'은 뉴턴의 사변적 사고를 엿볼 수 있다.',
+ rec:'광학·과학사 관심자, 물리학 전공자',pg:'https://www.gutenberg.org/ebooks/33504'},
+{c:'물',k:'물질과운동',ko:'물질과 운동',en:'Matter and Motion',au:'James Clerk Maxwell',yr:1876,d:3,
+ desc:'물질·운동·힘에 관한 고전역학의 기본 개념을 명료하게 정리한 입문서.',
+ interp:'개념적 명료성과 철학적 깊이를 동시에 갖춘 드문 입문서. 맥스웰 특유의 사고 방식을 엿볼 수 있다.',
+ rec:'물리학 기초 관심자, 고전역학 입문자',pg:'https://www.gutenberg.org/ebooks/14965'},
+{c:'물',k:'대중과학강연',ko:'대중 과학 강연',en:'Popular Scientific Lectures',au:'Ernst Mach',yr:1895,d:2,
  desc:'물리학자이자 철학자인 마흐가 음향학·광학·물리학의 철학을 대중 강연 형식으로 풀어낸 책.',
  interp:'아인슈타인에게 사상적 영향을 미쳤으며, 뉴턴의 절대 공간 개념 비판은 상대성이론 등장의 철학적 토양이 되었다.',
- rec:'물리학사·과학철학 관심자, 물리학 입문자', pg:'https://www.gutenberg.org/ebooks/11225'},
+ rec:'물리학사·과학철학 관심자, 물리학 입문자',pg:'https://www.gutenberg.org/ebooks/11225'},
 
-{c:'화', k:'회의적화학자',      ko:'회의적 화학자',              en:'The Sceptical Chymist',                        au:'Robert Boyle',          yr:1661,  d:4,
- desc:'아리스토텔레스의 4원소설과 연금술의 3원소설을 비판하며 근대 화학의 기초를 닦은 책. 대화 형식으로 실험적 증거를 강조한다.',
- interp:'화학을 철학·연금술에서 독립된 실험 과학으로 정립한 최초의 시도. 과학사적 독해가 특히 흥미롭다.',
- rec:'화학사·과학사 관심자, 화학 전공자', pg:'https://www.gutenberg.org/ebooks/22914'},
-
-{c:'화', k:'화학원론',          ko:'화학 원론',                  en:'Elements of Chemistry',                        au:'Antoine Lavoisier',     yr:1789,  d:4,
- desc:'산소 이론·연소 이론·화학 명명법의 체계화를 담은 근대 화학의 선언문. 플로지스톤 이론을 반박하고 화학 혁명을 완성했다.',
+{c:'화',k:'회의적화학자',ko:'회의적 화학자',en:'The Sceptical Chymist',au:'Robert Boyle',yr:1661,d:4,
+ desc:'아리스토텔레스의 4원소설과 연금술의 3원소설을 비판하며 근대 화학의 기초를 닦은 책.',
+ interp:'화학을 철학·연금술에서 독립된 실험 과학으로 정립한 최초의 시도. \'화학 원소\'의 현대적 개념을 처음 정의하려 한 텍스트다.',
+ rec:'화학사·과학사 관심자, 화학 전공자',pg:'https://www.gutenberg.org/ebooks/22914'},
+{c:'화',k:'화학원론',ko:'화학 원론',en:'Elements of Chemistry',au:'Antoine Lavoisier',yr:1789,d:4,
+ desc:'산소 이론·연소 이론·화학 명명법의 체계화를 담은 근대 화학의 선언문.',
  interp:'명명법 개혁을 통해 화학 언어 자체를 새로 구축했다는 점에서 쿤의 \'패러다임 전환\'의 전형적 사례다.',
- rec:'화학사·근대과학 발전 관심자, 화학 전공자', pg:'https://www.gutenberg.org/ebooks/30775'},
-
-{c:'화', k:'양초의화학',        ko:'양초의 화학 이야기',         en:'The Chemical History of a Candle',             au:'Michael Faraday',       yr:1861,  d:1,
+ rec:'화학사·근대과학 발전 관심자, 화학 전공자',pg:'https://www.gutenberg.org/ebooks/30775'},
+{c:'화',k:'양초의화학',ko:'양초의 화학 이야기',en:'The Chemical History of a Candle',au:'Michael Faraday',yr:1861,d:1,
  desc:'양초 하나를 소재로 연소·산화·탄소 화합물 등 화학의 핵심 개념을 강연 형식으로 풀어낸 과학 대중서의 고전.',
- interp:'\'일상 → 원리\'라는 귀납적 탐구 방식은 현대 STEM 교육의 이상이다. 화학 교육의 역사에서 가장 뛰어난 대중화 텍스트 중 하나.',
- rec:'화학 입문자, 청소년, 과학 교육자, 과학 대중서 애호가', pg:'https://www.gutenberg.org/ebooks/14845'},
-
-{c:'화', k:'연금술',            ko:'연금술: 고대와 현대',        en:'Alchemy: Ancient and Modern',                  au:'H.S. Redgrove',         yr:1911,  d:2,
- desc:'연금술의 역사와 사상, 화학으로의 발전 과정을 체계적으로 서술한 책. 신비주의와 실험 과학 사이의 연결 고리를 추적한다.',
+ interp:'\'일상 → 원리\'라는 귀납적 탐구 방식은 현대 STEM 교육의 이상이다. 화학 대중화 텍스트 중 가장 뛰어난 작품으로 꼽힌다.',
+ rec:'화학 입문자, 청소년, 과학 교육자',pg:'https://www.gutenberg.org/ebooks/14845'},
+{c:'화',k:'연금술',ko:'연금술: 고대와 현대',en:'Alchemy: Ancient and Modern',au:'H.S. Redgrove',yr:1911,d:2,
+ desc:'연금술의 역사와 사상, 화학으로의 발전 과정을 체계적으로 서술한 책.',
  interp:'과학과 비과학의 경계가 얼마나 역사적·사회적으로 구성되는지를 사고하게 한다.',
- rec:'화학사·과학사·오컬트 역사 관심자', pg:'https://www.gutenberg.org/ebooks/33061'},
+ rec:'화학사·과학사·오컬트 역사 관심자',pg:'https://www.gutenberg.org/ebooks/33061'},
+{c:'화',k:'식물의화학',ko:'식물 생활의 화학',en:'The Chemistry of Plant Life',au:'R.W. Thatcher',yr:1921,d:3,
+ desc:'식물의 성장·영양·광합성·토양과의 관계를 화학적으로 설명하는 책.',
+ interp:'화학이 생명 현상을 이해하는 언어로 자리잡는 과정을 보여주는 텍스트.',
+ rec:'생화학·농화학 관심자, 생물학과 화학을 함께 공부하는 독자',pg:'https://www.gutenberg.org/ebooks/35765'},
 
-{c:'화', k:'식물의화학',        ko:'식물 생활의 화학',           en:'The Chemistry of Plant Life',                  au:'R.W. Thatcher',         yr:1921,  d:3,
- desc:'식물의 성장·영양·광합성·토양과의 관계를 화학적으로 설명하는 책. 생화학과 농업화학의 기초를 다룬다.',
- interp:'화학이 생명 현상을 이해하는 언어로 자리잡는 과정을 보여주는 텍스트. 현대 생화학 교과서의 역사적 선행 텍스트다.',
- rec:'생화학·농화학 관심자, 생물학과 화학을 함께 공부하는 독자', pg:'https://www.gutenberg.org/ebooks/35765'},
-
-{c:'생', k:'종의기원',          ko:'종의 기원',                  en:'On the Origin of Species',                     au:'Charles Darwin',        yr:1859,  d:3,
- desc:'자연선택에 의한 진화론을 체계적으로 논증한 과학사의 가장 혁명적인 저작. 수십 년간의 관찰과 증거를 바탕으로 종의 변화를 설명한다.',
- interp:'단일 핵심 개념(자연선택)으로 방대한 현상을 설명하는 힘을 보여주는 과학적 논증의 정수. 현대 생물학의 절대적 토대.',
- rec:'생물학 전공자, 과학사 관심자, 모든 지식인', pg:'https://www.gutenberg.org/ebooks/1228'},
-
-{c:'생', k:'인간의유래',        ko:'인간의 유래',                en:'The Descent of Man',                           au:'Charles Darwin',        yr:1871,  d:3,
- desc:'인간도 자연선택과 성선택에 의해 진화했음을 논증. 인간의 도덕성·지성·미적 감각도 진화의 산물임을 주장하며 인간 중심주의에 도전한다.',
+{c:'생',k:'종의기원',ko:'종의 기원',en:'On the Origin of Species',au:'Charles Darwin',yr:1859,d:3,
+ desc:'자연선택에 의한 진화론을 체계적으로 논증한 과학사의 가장 혁명적인 저작.',
+ interp:'단일 핵심 개념(자연선택)으로 방대한 현상을 설명하는 힘을 보여주는 과학적 논증의 정수. 현대 생물학의 절대적 토대다.',
+ rec:'생물학 전공자, 과학사 관심자, 모든 지식인',pg:'https://www.gutenberg.org/ebooks/1228'},
+{c:'생',k:'인간의유래',ko:'인간의 유래',en:'The Descent of Man',au:'Charles Darwin',yr:1871,d:3,
+ desc:'인간도 자연선택과 성선택에 의해 진화했음을 논증. 도덕성·지성·미적 감각도 진화의 산물임을 주장한다.',
  interp:'진화심리학·인간행동생태학의 사상적 원점. 사회다윈주의에 의한 오용에 주의하며 비판적으로 읽어야 한다.',
- rec:'생물학·인류학·진화심리학 관심자', pg:'https://www.gutenberg.org/ebooks/2300'},
-
-{c:'생', k:'비글호항해기',      ko:'비글호 항해기',              en:'The Voyage of the Beagle',                     au:'Charles Darwin',        yr:1839,  d:2,
- desc:'5년간의 세계 탐험 여정에서 다윈이 관찰한 동식물·지질·원주민 문화를 담은 자연사 기행문. 진화론 착상의 씨앗이 된 관찰 기록이 담겨 있다.',
+ rec:'생물학·인류학·진화심리학 관심자',pg:'https://www.gutenberg.org/ebooks/2300'},
+{c:'생',k:'비글호항해기',ko:'비글호 항해기',en:'The Voyage of the Beagle',au:'Charles Darwin',yr:1839,d:2,
+ desc:'5년간의 세계 탐험 여정에서 다윈이 관찰한 동식물·지질·원주민 문화를 담은 자연사 기행문.',
  interp:'위대한 과학자의 성장 기록이자 뛰어난 과학 기행 문학. 과학 글쓰기의 모범으로 자주 언급된다.',
- rec:'생물학·자연사 관심자, 과학 기행 문학 애호가', pg:'https://www.gutenberg.org/ebooks/944'},
-
-{c:'생', k:'감정표현',          ko:'인간과 동물의 감정 표현',    en:'The Expression of the Emotions in Man and Animals', au:'Charles Darwin', yr:1872, d:3,
+ rec:'생물학·자연사 관심자, 과학 기행 문학 애호가',pg:'https://www.gutenberg.org/ebooks/944'},
+{c:'생',k:'감정표현',ko:'인간과 동물의 감정 표현',en:'The Expression of the Emotions in Man and Animals',au:'Charles Darwin',yr:1872,d:3,
  desc:'표정과 감정 표현이 진화의 산물임을 논증. 행동의 진화적 기원을 체계적으로 탐구한 최초의 시도.',
- interp:'폴 에크만(Paul Ekman)의 기본 감정 이론의 직접적 원류. 현대 진화심리학·감정 신경과학의 선구적 작품.',
- rec:'진화심리학·신경과학·인지과학 관심자', pg:'https://www.gutenberg.org/ebooks/1227'},
+ interp:'폴 에크만(Paul Ekman)의 기본 감정 이론의 직접적 원류. 현대 진화심리학과 감정 신경과학의 선구적 작품이다.',
+ rec:'진화심리학·신경과학·인지과학 관심자',pg:'https://www.gutenberg.org/ebooks/1227'},
+{c:'생',k:'지렁이의활동',ko:'지렁이의 활동',en:'The Formation of Vegetable Mould through the Action of Worms',au:'Charles Darwin',yr:1881,d:2,
+ desc:'지렁이가 토양 형성에 미치는 영향을 40년간 관찰한 결과를 담은 다윈의 마지막 저서.',
+ interp:'현대 생태학에서 \'생태계 엔지니어\' 개념의 선구적 기술. 위대한 과학자의 겸손함과 인내심을 보여주는 작품이다.',
+ rec:'생태학·토양과학 관심자, 다윈 전 작품 탐구자',pg:'https://www.gutenberg.org/ebooks/5482'},
 
-{c:'생', k:'지렁이의활동',      ko:'지렁이의 활동',              en:'The Formation of Vegetable Mould through the Action of Worms', au:'Charles Darwin', yr:1881, d:2,
- desc:'지렁이가 토양 형성에 미치는 영향을 40년간 관찰한 결과를 담은 다윈의 마지막 저서. 생태계 내 미소 생물의 거대한 역할을 밝혔다.',
- interp:'현대 생태학에서 \'생태계 엔지니어\' 개념의 선구적 기술. 위대한 과학자의 겸손함과 인내심을 보여주는 작품.',
- rec:'생태학·토양과학 관심자, 다윈의 전 작품을 탐구하고 싶은 독자', pg:'https://www.gutenberg.org/ebooks/5482'},
-
-{c:'지', k:'바다의자연지리학',  ko:'바다의 자연지리학',          en:'The Physical Geography of the Sea',            au:'Matthew F. Maury',      yr:1855,  d:3,
- desc:'해양의 조류·바람·기후 패턴을 체계적으로 분석한 최초의 해양학 교과서. 수만 건의 항해 기록을 집계·분석했다.',
- interp:'근대 해양학과 기상학의 창시 문헌. 데이터 기반 과학의 초기 형태로 오늘날 빅데이터 기상 분석의 원조라 할 수 있다.',
- rec:'해양학·기상학·지구과학 관심자, 과학사 연구자', pg:'https://www.gutenberg.org/ebooks/5400'},
-
-{c:'지', k:'코스모스',          ko:'코스모스',                   en:'Cosmos: A Sketch of a Physical Description of the Universe', au:'Alexander von Humboldt', yr:1845, d:3,
- desc:'우주에서 지구까지 물리적 세계 전체를 통합적으로 기술하려 한 훔볼트의 야심찬 대작. 자연의 통일성을 강조한다.',
- interp:'현대 지구과학·생태학·환경 사상의 원조. 다윈과 시몬 볼리바르에게도 영향을 미쳤으며 19세기 최고의 지식인적 종합 시도.',
- rec:'지구과학·환경론·과학사 관심자', pg:'https://www.gutenberg.org/ebooks/14565'},
-
-{c:'지', k:'산호초',            ko:'산호초의 구조와 분포',       en:'The Structure and Distribution of Coral Reefs', au:'Charles Darwin',        yr:1842,  d:3,
- desc:'다윈이 비글호 항해 관찰을 바탕으로 산호초의 형성 메커니즘을 설명한 지질학 저작. 환초·보초·거초의 형성 과정을 통합적으로 설명한다.',
- interp:'진화론자 이전에 탁월한 지질학자로서의 다윈을 보여주는 작품. 산호초 침강 이론은 오늘날에도 기본적으로 유효하다.',
- rec:'지질학·해양학·다윈 연구 관심자', pg:'https://www.gutenberg.org/ebooks/3955'},
-
-{c:'지', k:'알프스빙하',        ko:'알프스의 빙하',              en:'The Glaciers of the Alps',                     au:'John Tyndall',          yr:1860,  d:2,
+{c:'지',k:'바다의자연지리학',ko:'바다의 자연지리학',en:'The Physical Geography of the Sea',au:'Matthew F. Maury',yr:1855,d:3,
+ desc:'해양의 조류·바람·기후 패턴을 체계적으로 분석한 최초의 해양학 교과서.',
+ interp:'근대 해양학과 기상학의 창시 문헌. 오늘날 빅데이터 기상 분석의 원조라 할 수 있다.',
+ rec:'해양학·기상학·지구과학 관심자',pg:'https://www.gutenberg.org/ebooks/5400'},
+{c:'지',k:'코스모스',ko:'코스모스',en:'Cosmos: A Sketch of a Physical Description of the Universe',au:'Alexander von Humboldt',yr:1845,d:3,
+ desc:'우주에서 지구까지 물리적 세계 전체를 통합적으로 기술하려 한 훔볼트의 야심찬 대작.',
+ interp:'현대 지구과학·생태학·환경 사상의 원조. 19세기 최고의 지식인적 종합 시도로 다윈에게도 영향을 미쳤다.',
+ rec:'지구과학·환경론·과학사 관심자',pg:'https://www.gutenberg.org/ebooks/14565'},
+{c:'지',k:'산호초',ko:'산호초의 구조와 분포',en:'The Structure and Distribution of Coral Reefs',au:'Charles Darwin',yr:1842,d:3,
+ desc:'다윈이 비글호 항해 관찰을 바탕으로 산호초의 형성 메커니즘을 설명한 지질학 저작.',
+ interp:'탁월한 지질학자로서의 다윈을 보여준다. 산호초 침강 이론은 오늘날에도 기본적으로 유효하다.',
+ rec:'지질학·해양학·다윈 연구 관심자',pg:'https://www.gutenberg.org/ebooks/3955'},
+{c:'지',k:'알프스빙하',ko:'알프스의 빙하',en:'The Glaciers of the Alps',au:'John Tyndall',yr:1860,d:2,
  desc:'물리학자 틴들이 알프스를 탐험하며 빙하의 운동·형성·결정 구조를 체계적으로 탐구한 과학 기행서.',
- interp:'틴들은 온실기체 연구로도 유명한데, 이 책은 그의 지구 기후 시스템에 대한 관심의 또 다른 면이다. 빅토리아 시대 과학 기행 문학의 걸작.',
- rec:'빙하학·기후과학 관심자, 과학 기행 문학 애호가', pg:'https://www.gutenberg.org/ebooks/30486'},
-
-{c:'지', k:'지구중심',          ko:'지구 중심으로의 여행',       en:'A Journey to the Centre of the Earth',         au:'Jules Verne',           yr:1864,  d:1,
- desc:'지질학 교수 리덴브로크와 조카 악셀이 아이슬란드 화산을 통해 지구 내부로 탐험하는 SF 소설. 당대의 지질학·고생물학 지식을 풍부하게 활용했다.',
- interp:'19세기 지질학 논쟁을 소설 형식으로 대중화한 작품. 베른이 당대 과학 지식을 얼마나 정확하게 반영했는지 비교하며 읽으면 흥미롭다.',
- rec:'지구과학 입문자, SF 애호가, 청소년', pg:'https://www.gutenberg.org/ebooks/18857'},
+ interp:'온실기체 연구로도 유명한 틴들의 기후 관심이 담긴 작품. 빅토리아 시대 과학 기행 문학의 걸작이다.',
+ rec:'빙하학·기후과학 관심자, 과학 기행 문학 애호가',pg:'https://www.gutenberg.org/ebooks/30486'},
+{c:'지',k:'지구중심',ko:'지구 중심으로의 여행',en:'A Journey to the Centre of the Earth',au:'Jules Verne',yr:1864,d:1,
+ desc:'지질학 교수 리덴브로크와 조카 악셀이 아이슬란드 화산을 통해 지구 내부로 탐험하는 SF 소설.',
+ interp:'19세기 지질학 논쟁을 소설 형식으로 대중화한 작품. 당대 과학 지식을 얼마나 정확하게 반영했는지 비교하며 읽으면 흥미롭다.',
+ rec:'지구과학 입문자, SF 애호가, 청소년',pg:'https://www.gutenberg.org/ebooks/18857'},
 ];
 
-/* ══ STATE ══════════════════════════════════════════════════════ */
-let activeCat = 'all', query = '';
+let activeCat='all', query='';
 
-/* ══ RENDER ═════════════════════════════════════════════════════ */
-function hasPdf(k) { return !!(DRIVE_IDS[k] && DRIVE_IDS[k].trim()); }
+function hasPdf(k){return !!(DRIVE_IDS[k]&&DRIVE_IDS[k].trim());}
 
-function renderCard(b) {
-  const col = CAT_COLOR[b.c];
-  const pdf = hasPdf(b.k);
-  const stars = Array.from({length:5},(_,i)=>`<span class="star${i<b.d?' on':''}"></span>`).join('');
-  return `
-  <article class="card" style="--cat:${col}">
-    <div class="card-stripe"></div>
+function renderCard(b){
+  const col=CAT_COLOR[b.c], pdf=hasPdf(b.k);
+  const stars=Array.from({length:5},(_,i)=>`<span class="star${i<b.d?' on':''}"></span>`).join('');
+  return `<article class="card" style="--cat:${col}">
+    <div class="card-top"></div>
     <div class="card-body">
       <span class="badge">${CAT_KO[b.c]}</span>
       <div class="card-title">${b.ko}</div>
-      <div class="card-title-en">${b.en}</div>
-      <div class="card-author">${b.au} &ensp;·&ensp; ${b.yr}</div>
+      <div class="card-en">${b.en}</div>
+      <div class="card-author">${b.au} · ${b.yr}</div>
       <p class="card-desc">${b.desc}</p>
       <div class="card-footer">
         <div style="display:flex;align-items:center">
@@ -618,104 +501,67 @@ function renderCard(b) {
           <span class="diff-label">${DIFF_LBL[b.d]}</span>
         </div>
         <div class="card-actions">
-          <button class="action-btn" onclick="toggleCard(this)">자세히 ▾</button>
-          <button class="action-btn primary${pdf?'':' no-pdf'}"
-            onclick="${pdf?`openPdf('${b.k}','${b.ko}')`:''}"
-            title="${pdf?'PDF 읽기':'구글 드라이브 업로드 필요'}">
-            ${pdf?'📖 읽기':'📄 미등록'}
-          </button>
+          <button class="btn" onclick="toggleCard(this)">자세히 ▾</button>
+          <button class="btn primary${pdf?'':' disabled'}" onclick="${pdf?`openPdf('${b.k}','${b.ko}')`:''}"
+            title="${pdf?'PDF 읽기':'드라이브 업로드 필요'}">${pdf?'읽기':'미등록'}</button>
         </div>
       </div>
     </div>
     <div class="card-expanded">
-      <div class="exp-section">
-        <div class="exp-label">해석 / 독해 포인트</div>
-        <p class="exp-text">${b.interp}</p>
-      </div>
-      <div class="exp-section">
-        <div class="exp-label">추천 독자</div>
-        <p class="exp-rec">${b.rec}</p>
-      </div>
-      <div class="exp-section" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
-        <a class="action-btn primary" href="${b.pg}" target="_blank" style="text-decoration:none">
-          ↗ Gutenberg 원문
-        </a>
-        ${pdf?`<button class="action-btn primary" onclick="openPdf('${b.k}','${b.ko}')">📖 PDF 읽기</button>`:''}
+      <div class="exp-row"><div class="exp-label">해석 / 독해 포인트</div><p class="exp-text">${b.interp}</p></div>
+      <div class="exp-row"><div class="exp-label">추천 독자</div><p class="exp-rec">${b.rec}</p></div>
+      <div class="exp-links">
+        <a class="exp-link" href="${b.pg}" target="_blank">↗ Gutenberg 원문</a>
+        ${pdf?`<button class="exp-link primary" onclick="openPdf('${b.k}','${b.ko}')">📖 PDF 읽기</button>`:''}
       </div>
     </div>
   </article>`;
 }
 
-function render() {
-  const grid = document.getElementById('grid');
-  const stats = document.getElementById('stats');
-  const filtered = books.filter(b => {
-    const catOk = activeCat==='all' || b.c===activeCat;
-    const q = query.toLowerCase();
-    const txtOk = !q || b.ko.includes(q)||b.en.toLowerCase().includes(q)||
+function render(){
+  const grid=document.getElementById('grid'), stats=document.getElementById('stats');
+  const filtered=books.filter(b=>{
+    const catOk=activeCat==='all'||b.c===activeCat;
+    const q=query.toLowerCase();
+    const txtOk=!q||b.ko.includes(q)||b.en.toLowerCase().includes(q)||
       b.au.toLowerCase().includes(q)||b.desc.includes(q)||b.interp.includes(q);
-    return catOk && txtOk;
+    return catOk&&txtOk;
   });
-  if (!filtered.length) {
-    grid.innerHTML='<p class="empty">검색 결과가 없습니다.</p>';
-    stats.textContent='결과 없음'; return;
-  }
-  grid.innerHTML = filtered.map(renderCard).join('');
-  grid.querySelectorAll('.card').forEach((el,i)=>{ el.style.animationDelay=`${i*.04}s`; });
-  const pdfCount = filtered.filter(b=>hasPdf(b.k)).length;
-  stats.textContent = `${filtered.length}권 · PDF 등록 ${pdfCount}/${filtered.length}권`;
+  if(!filtered.length){grid.innerHTML='<p class="empty">검색 결과가 없습니다.</p>';stats.textContent='결과 없음';return;}
+  grid.innerHTML=filtered.map(renderCard).join('');
+  grid.querySelectorAll('.card').forEach((el,i)=>{el.style.animationDelay=`${i*.04}s`;});
+  const pdfCount=filtered.filter(b=>hasPdf(b.k)).length;
+  stats.textContent=`총 ${filtered.length}권 · PDF 등록 ${pdfCount}/${filtered.length}권`;
 }
-
-/* ══ TOGGLE ═════════════════════════════════════════════════════ */
-function toggleCard(btn) {
-  const exp = btn.closest('.card').querySelector('.card-expanded');
-  const open = exp.classList.toggle('open');
-  btn.textContent = open ? '닫기 ▴' : '자세히 ▾';
+function toggleCard(btn){
+  const exp=btn.closest('.card').querySelector('.card-expanded');
+  btn.textContent=exp.classList.toggle('open')?'닫기 ▴':'자세히 ▾';
 }
-
-/* ══ PDF MODAL ══════════════════════════════════════════════════ */
-function openPdf(key, title) {
-  const id = DRIVE_IDS[key];
-  if (!id) return;
-  const overlay = document.getElementById('modalOverlay');
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalFrame').src =
-    `https://drive.google.com/file/d/${id}/preview`;
-  document.getElementById('modalDlBtn').href =
-    `https://drive.google.com/uc?id=${id}&export=download`;
-  document.getElementById('modalOpenBtn').href =
-    `https://drive.google.com/file/d/${id}/view`;
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+function openPdf(key,title){
+  const id=DRIVE_IDS[key]; if(!id)return;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalFrame').src=`https://drive.google.com/file/d/${id}/preview`;
+  document.getElementById('modalDl').href=`https://drive.google.com/uc?id=${id}&export=download`;
+  document.getElementById('modalOpen').href=`https://drive.google.com/file/d/${id}/view`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
 }
-function closeModal() {
+function closeModal(){
   document.getElementById('modalOverlay').classList.remove('open');
-  document.getElementById('modalFrame').src = '';
-  document.body.style.overflow = '';
+  document.getElementById('modalFrame').src='';
+  document.body.style.overflow='';
 }
-document.getElementById('modalOverlay').addEventListener('click', e => {
-  if (e.target === e.currentTarget) closeModal();
-});
-document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
-
-/* ══ FILTER ═════════════════════════════════════════════════════ */
-document.getElementById('filterBar').addEventListener('click', e => {
-  const btn = e.target.closest('.f-btn');
-  if (!btn) return;
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('filterBar').addEventListener('click',e=>{
+  const btn=e.target.closest('.f-btn'); if(!btn)return;
   document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  activeCat = btn.dataset.c;
-  render();
+  btn.classList.add('active'); activeCat=btn.dataset.c; render();
 });
-
-/* ══ SEARCH ═════════════════════════════════════════════════════ */
 let t;
-document.getElementById('search').addEventListener('input', e => {
-  clearTimeout(t);
-  t = setTimeout(()=>{ query=e.target.value.trim(); render(); }, 200);
+document.getElementById('search').addEventListener('input',e=>{
+  clearTimeout(t); t=setTimeout(()=>{query=e.target.value.trim();render();},200);
 });
-
-/* ══ INIT ═══════════════════════════════════════════════════════ */
 render();
 </script>
 </body>
